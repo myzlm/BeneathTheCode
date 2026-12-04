@@ -25,6 +25,7 @@
     moyun: 'moyun',
     space: 'paper',
     case: 'night',
+    oj: 'ch2',
     end: 'final', final: 'final',
   };
   const TENSION_OF = {
@@ -47,7 +48,7 @@
       if (name === 'counter' || name === 'lock') inv.classList.add('on');
       else inv.classList.remove('on');
       // 侧边坞只在这间屋子里出现（序章、下载页、终章、卷轴里都不该有）
-      const outside = ['mail', 'download', 'login', 'contract', 'dark', 'doll', 'final', 'moyun', 'end', 'space', 'duty', 'street', 'night', 'verify', 'case'];
+      const outside = ['mail', 'download', 'login', 'contract', 'dark', 'doll', 'final', 'moyun', 'end', 'space', 'duty', 'street', 'night', 'verify', 'case', 'oj'];
       document.body.classList.toggle('in-game', outside.indexOf(name) < 0);
 
       // 配乐：同一首不重起，换首就交叉淡变

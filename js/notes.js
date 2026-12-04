@@ -367,7 +367,7 @@
       const el = this.hint();
       const cur = (global.App && global.App.current) || '';
       /* 开篇几屏不放，别一进门就贴广告 */
-      const hide = ['mail', 'download', 'login', 'end', 'night', 'street', 'final', 'moyun', ''].indexOf(cur) >= 0;
+      const hide = ['mail', 'download', 'login', 'end', 'night', 'street', 'final', 'moyun', 'case', 'oj', ''].indexOf(cur) >= 0;
       el.classList.toggle('on', !hide && !this.on);
     },
 

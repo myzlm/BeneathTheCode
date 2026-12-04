@@ -174,7 +174,13 @@
           if (c.once) this.seenChoice[(this.nodeId || '') + '|' + c.text] = true;
           box.classList.remove('on');
           box.innerHTML = '';
-          if (!c.to) { this.close(); return; }
+          if (!c.to) {
+            this.close();
+            if (c.act && typeof global[c.act] === 'function') {
+              try { global[c.act](); } catch (err) {}
+            }
+            return;
+          }
           // 把玩家的话念出来，再进下一个节点
           const echo = { who: '你', lines: [c.text], next: c.to };
           this.openNode(echo, null);
