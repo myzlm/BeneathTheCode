@@ -51,7 +51,12 @@
 
     restore() {
       const o = sy().oj;
-      if (!o) { this.init(); return; }
+      if (!o) {
+        /* 已经结过账：不重开一局，只把那张纸拿出来给人看 */
+        if (sy().ojDone) { this.S = null; return; }
+        this.init();
+        return;
+      }
       this.S = {
         day: o.day || 1, ap: (o.ap === undefined ? AP : o.ap),
         money: o.money || 0, machines: o.machines || 1,
@@ -83,7 +88,7 @@
       const s = S();
       if (!s || (s.ch2 || 0) < 1) return null;
       const o = sy().oj;
-      if (o && o.end) {
+      if ((o && o.end) || (!o && sy().ojDone)) {
         return {
           text: '（那台机器关着了。盖子上的灰有一层。）',
           to: null, act: 'OJReview', key: false,
