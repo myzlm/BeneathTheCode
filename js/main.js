@@ -107,6 +107,7 @@
 
   /* ---------- 自检（?selftest=1）---------- */
   function selftest() {
+    global.__noFuseShow = true;   /* 自检不弹融合回响 */
     const log = [];
     const errs = [];
     window.addEventListener('error', (e) => errs.push('ERR ' + e.message));
@@ -353,7 +354,11 @@
       if (eids.some((id, i) => id !== i + 1)) throw new Error('egg id order');
       const cats = ['vis', 'real', 'taboo', 'sys', 'pay', 'ink', 'hid'];
       if (cats.some((c) => !Eggs.byCat(c).length)) throw new Error('empty cat');
-      log.push('eggs/fus=60/44 fusionID ok');
+      // 44 条融合回响：每条都要有短幕文案
+      if (!global.FuseShow) throw new Error('no FuseShow');
+      const fmiss = global.FuseShow.missing();
+      if (fmiss.length) throw new Error('fuse show missing: ' + fmiss.slice(0, 4).join(','));
+      log.push('eggs/fus=60/44 fusionID ok · fuseShow=44');
     });
     run('Quests', () => {
       const qs = global.Quests ? Quests.quests : null;

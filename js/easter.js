@@ -213,6 +213,7 @@
 
     /* 融合判定：need 全是彩蛋；needF 指先成形的前置融合 */
     checkFusions() {
+      const newly = [];
       FUSIONS.forEach((f) => {
         if (this.fused[f.id]) return;
         const okEgg = f.need.every((id) => this.unlocked[id]);
@@ -227,9 +228,15 @@
             else g.Toast.show('融合：' + f.n, 2600);
           }
           this.fxFusion(f, lv);
+          newly.push(f.id);
           document.dispatchEvent(new CustomEvent('fusionUnlocked', { detail: f }));
         }
       });
+      /* 成形时落一页回响（批量解锁不自动播，留给档案册「融合」页点开） */
+      if (newly.length && newly.length <= 3 && global.FuseShow && !global.__noFuseShow &&
+          typeof document !== 'undefined' && document.body) {
+        global.FuseShow.playList(newly);
+      }
     },
 
     /* ---------------- 具体效果 ---------------- */
@@ -515,6 +522,7 @@
           '<span class="fu-n">' + (on ? f.n : '未成形') + '</span>' +
           '<span class="fu-need">' + needTxt + '</span>' +
           '<span class="fu-eff">' + (on ? f.eff : '需要 ' + f.need.length + ' 个彩蛋') + '</span>' +
+          '<span class="fu-see">' + (on ? '<button class="fu-play" data-fus="' + f.id + '">回 响</button>' : '') + '</span>' +
           '</div>';
       }).join('');
       return '<div class="fu-list">' + rows + '</div>';

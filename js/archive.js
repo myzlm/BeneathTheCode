@@ -164,6 +164,11 @@
         if (cd && !cd.classList.contains('lock')) { cd.classList.toggle('flip'); return; }
         const dt = e.target.closest('.ar-dt-row');
         if (dt) { dt.classList.toggle('on'); return; }
+        const fu = e.target.closest('[data-fus]');
+        if (fu) {
+          if (global.FuseShow) global.FuseShow.play(fu.dataset.fus);
+          return;
+        }
         const go = e.target.closest('[data-space-go]');
         if (go) {
           this.close();
