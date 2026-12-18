@@ -32,6 +32,6 @@ assets/
 
 | 文件 | 出现在哪儿 |
 |---|---|
-| `characters/ai.png` | 柜台后面的艾 |
+| `characters/ai.png` | 柜台后面的艾（**透明底**，已裁掉留白 1000×1685，下缘由 CSS 渐隐进柜台） |
 | `characters/doll.png` | 撞脸那一下、第四章墙后、第五章记录被覆盖时的一闪 |
 | `scenes/cover.png` | 封面主视觉 |
