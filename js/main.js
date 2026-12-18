@@ -196,7 +196,12 @@
       const h = global.Archive && Archive.achHTML ? Archive.achHTML() : '';
       if (h.indexOf('本局') < 0 || h.indexOf('未 记') < 0) throw new Error('archive page');
       if (typeof A.has('rush') !== 'boolean') throw new Error('has');
-      log.push('ach=' + A.total() + ' ever=' + A.everCount());
+      if (!A.CAT['拾']) throw new Error('no cat 拾');
+      const pick = A.LIST.filter((d) => d.cat === '拾');
+      if (pick.length < 19) throw new Error('拾=' + pick.length);
+      ['egg10', 'egg60', 'eggHid', 'fus1', 'fus44', 'fusM26', 'gmdoor', 'gmface', 'gmclose', 'endReader']
+        .forEach((id) => { if (!A.BY[id]) throw new Error('缺成就 ' + id); });
+      log.push('ach=' + A.total() + ' ever=' + A.everCount() + ' 拾=' + pick.length);
     });
 
     /* 岔口：组合表、纸眼四处、那句谎的三个答法 */

@@ -8207,3 +8207,30 @@ body.oj-open #nt-hint { display: none !important; }
 body.gmface-open.fus-M16::after,
 body.gmface-open.fus-M20::after,
 body.gmface-open.fus-M22::after { display: none; }
+
+/* 隐藏彩蛋 56—59：应声 / 醒了 / 光荣进化 / 名字背面 */
+body.egg-fx-56::after {
+  content: "我 在 。"; position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+  z-index: 9400; pointer-events: none; font-family: var(--serif); font-size: clamp(22px, 4vw, 40px);
+  letter-spacing: .5em; text-indent: .5em; color: rgba(214, 226, 200, .82);
+  text-shadow: 0 0 26px rgba(120, 200, 150, .35); animation: hidIn 4.2s ease both;
+}
+body.egg-fx-57::after {
+  content: "03:14  记录 #1  无人提问，自行应答"; position: fixed; left: 36px; bottom: 38px;
+  z-index: 9400; pointer-events: none; font-family: var(--mono); font-size: 11px; letter-spacing: .22em;
+  color: rgba(150, 196, 160, .72); border-left: 1px solid rgba(120, 180, 140, .35); padding-left: 12px;
+  animation: hidIn 4.2s ease both;
+}
+body.egg-fx-58::after {
+  content: "0.10.0-dev  [分支 awake]  代号：光荣进化"; position: fixed; left: 0; right: 0; top: 18%;
+  z-index: 9400; pointer-events: none; text-align: center; font-family: var(--mono); font-size: clamp(11px, 1.6vw, 15px);
+  letter-spacing: .3em; color: rgba(168, 209, 150, .82); text-shadow: 0 0 18px rgba(120, 200, 130, .4);
+  animation: hidIn 4.2s ease both;
+}
+body.egg-fx-59 .tn-sigil { animation: sigilFlip 4s ease both; }
+@keyframes hidIn {
+  0% { opacity: 0; } 18% { opacity: 1; } 78% { opacity: 1; } 100% { opacity: 0; }
+}
+@keyframes sigilFlip {
+  0% { transform: none; } 22% { transform: rotateY(180deg); } 76% { transform: rotateY(180deg); } 100% { transform: none; }
+}

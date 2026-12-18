@@ -298,6 +298,133 @@
       name: '门 牌 06', desc: '门缝底下透出一条光。不亮，像有人点了灯忘了关。',
       hint: '玻璃柜之后，街对面那扇空号的门。',
     },
+
+    /* ===== 拾：六十件旧事、四十四种缠法、一扇没有门牌的门 ===== */
+    {
+      id: 'egg10', cat: '拾', at: '彩蛋 · 10 / 60',
+      name: '十 件 小 事', desc: '十个小东西，你已经见过它们了。店没变，只是变得没那么空了。',
+      hint: '点亮十个彩蛋。',
+    },
+    {
+      id: 'egg37', cat: '拾', at: '彩蛋 · 37 / 60',
+      name: '三 十 七 件', desc: '三十七是名单少一行的数，也是那扇门的门槛。',
+      hint: '点亮三十七个彩蛋。',
+    },
+    {
+      id: 'egg60', cat: '拾', at: '彩蛋 · 60 / 60',
+      name: '六 十 件', desc: '六十个都亮了。没有一盏是你为了点它才点的。',
+      hint: '点亮全部六十个彩蛋。',
+    },
+    {
+      id: 'eggVis', cat: '拾', at: '彩蛋 · 视觉 1—7',
+      name: '亲 眼 见 过', desc: '光标、红鞋、倒符、纸扎的人、香、坏掉的东西、慢半拍的倒影。',
+      hint: '视觉类七个彩蛋全点亮。',
+    },
+    {
+      id: 'eggReal', cat: '拾', at: '彩蛋 · 旧闻 8—12',
+      name: '五 条 旧 闻', desc: '五件事都记在代码库里。它们原来不叫彩蛋。',
+      hint: '旧闻类五个彩蛋全点亮。',
+    },
+    {
+      id: 'eggTaboo', cat: '拾', at: '彩蛋 · 禁忌 13—17',
+      name: '五 不', desc: '不该看的、不该应的、不该回的、不该收的、不该照的。你都犯了。',
+      hint: '禁忌类五个彩蛋全点亮。',
+    },
+    {
+      id: 'eggSys', cat: '拾', at: '彩蛋 · 系统 18—29',
+      name: '系 统 是 你', desc: '角色面板上那一栏，写着你的浏览器指纹。',
+      hint: '系统类十二个彩蛋全点亮。',
+    },
+    {
+      id: 'eggPay', cat: '拾', at: '彩蛋 · 致敬 30—50',
+      name: '致 过 敬 了', desc: '二十一个。够把一间游戏史的小展厅摆满。',
+      hint: '致敬类二十一个彩蛋全点亮。',
+    },
+    {
+      id: 'eggInk', cat: '拾', at: '彩蛋 · 墨韵 51—55',
+      name: '墨 韵 五 事', desc: '卷轴里的五种写法，你都见过它们落墨。',
+      hint: '墨韵类五个彩蛋全点亮。',
+    },
+    {
+      id: 'eggHid', cat: '拾', at: '彩蛋 · 隐藏 56—60',
+      name: '五 件 未 公 开', desc: '清单末尾那五个空位，现在都有名字了。',
+      hint: '隐藏类五个彩蛋全点亮。',
+    },
+    {
+      id: 'fus1', cat: '拾', at: '融合 · 第一种',
+      name: '缠 上 了', desc: '两件同时在你身上，它们自己打了一个结。',
+      hint: '让第一种融合成形。',
+    },
+    {
+      id: 'fus10', cat: '拾', at: '融合 · 十种',
+      name: '十 种 缠 法', desc: '十种。它们开始互相找对方了。',
+      hint: '让十种融合成形。',
+    },
+    {
+      id: 'fus44', cat: '拾', at: '融合 · 44 / 44',
+      name: '万 物 相 缠', desc: '四十四种全成形。六十件旧事再也分不开了。',
+      hint: '把四十四种融合全部凑齐。',
+    },
+    {
+      id: 'fusM1', cat: '拾', at: '融合 · M1',
+      name: '纸 人 穿 红 鞋', desc: '光标变成了红的。它好像很高兴。',
+      hint: '让 #1 纸人光标 与 #2 红绣鞋 缠在一起。',
+    },
+    {
+      id: 'fusM22', cat: '拾', at: '融合 · M22',
+      name: '禁 忌 之 夜', desc: '全部禁忌系都在，暗红再也不退了。',
+      hint: '先让三重禁忌与五重禁忌成形，再让禁忌之书成形。',
+    },
+    {
+      id: 'fusM23', cat: '拾', at: '融合 · M23',
+      name: '服 务 器 关 了', desc: '“无法连接服务器。”这一次不是你的网线。',
+      hint: '让地球系彩蛋缠成「地球online崩溃」。',
+    },
+    {
+      id: 'fusM24', cat: '拾', at: '融合 · M24',
+      name: '一 间 办 公 室', desc: '致敬系全亮，门后多出一间办公室。',
+      hint: '让致敬系十四个彩蛋缠成「GM 的办公室」。',
+    },
+    {
+      id: 'fusM26', cat: '拾', at: '融合 · M26',
+      name: '回 响 之 核', desc: '所有记忆汇到一起。它开始动了。',
+      hint: '六十个彩蛋全部点亮。',
+    },
+    {
+      id: 'fusM44', cat: '拾', at: '融合 · M44',
+      name: '回 响 之 后', desc: '关掉游戏，它还在跑。',
+      hint: '带着 #50、#55 和回响之核，让最后一种融合成形。',
+    },
+    {
+      id: 'gmdoor', cat: '通', at: '外典 · GM 的面孔',
+      name: '推 开 那 扇 门', desc: '门不在平面图上。门也没有锁。',
+      hint: '三样齐了以后，在终章结算页推开那扇门。',
+    },
+    {
+      id: 'gmface', cat: '通', at: '外典 · 已见',
+      name: '一 把 空 椅 子', desc: 'GM 的面孔不是一张脸。是一把空椅子。',
+      hint: '走完外典「GM 的面孔」。',
+    },
+    {
+      id: 'gmrule', cat: '摸', at: '外典 · 守则 06',
+      name: '守 则 第 六 条', desc: '你在 0.10.0-dev 的更新日志里，留下了一行自己的字。',
+      hint: '在外典里写一条留给下一间店的守则。',
+    },
+    {
+      id: 'gmsit', cat: '疯', at: '外典 · 椅子',
+      name: '你 坐 下 了', desc: '椅子还是温的。屏幕亮起来，等你给下一间店起名。',
+      hint: '在外典最后，坐上那把折椅。',
+    },
+    {
+      id: 'gmclose', cat: '摸', at: '外典 · 椅子',
+      name: '把 门 带 上', desc: '你把椅子推回桌下。对讲机里，有人轻轻应了一声。',
+      hint: '在外典最后，不坐，把门带上。',
+    },
+    {
+      id: 'endReader', cat: '看', at: '结局 · 读者',
+      name: '合 上', desc: '这不是你选出来的结局。是那本册子等你等到的。',
+      hint: '在走过不止一遍、落点不止一处之后，翻开柜台底下那本册子。',
+    },
   ];
 
   const BY = {};
@@ -309,6 +436,7 @@
     '看': '#8fa9b8',
     '通': '#a8c0a0',
     '疯': '#b8201c',
+    '拾': '#c98456',
   };
 
   const $ = (s) => document.querySelector(s);
@@ -493,6 +621,45 @@
         if (got.size >= 12) this.give('end12');
         if (got.size >= 18) this.give('end18');
         if (got.size >= global.Endings.list.length) this.give('ends');
+        if (got.has('reader')) this.give('endReader');
+      }
+
+      /* 拾：六十件旧事 / 四十四种缠法（读 Eggs 已落盘的记录，不另开计数器） */
+      if (global.Eggs) {
+        const E = global.Eggs;
+        const u = E.unlocked || {};
+        const f = E.fused || {};
+        const cnt = E.count();
+        const allIn = (a) => a.every((id) => !!u[id]);
+        if (cnt >= 10) this.give('egg10');
+        if (cnt >= 37) this.give('egg37');
+        if (cnt >= 60) this.give('egg60');
+        if (allIn([1, 2, 3, 4, 5, 6, 7])) this.give('eggVis');
+        if (allIn([8, 9, 10, 11, 12])) this.give('eggReal');
+        if (allIn([13, 14, 15, 16, 17])) this.give('eggTaboo');
+        if (allIn([18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29])) this.give('eggSys');
+        if (allIn([30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50])) this.give('eggPay');
+        if (allIn([51, 52, 53, 54, 55])) this.give('eggInk');
+        if (allIn([56, 57, 58, 59, 60])) this.give('eggHid');
+        const fcnt = E.fusionCount();
+        if (fcnt >= 1) this.give('fus1');
+        if (fcnt >= 10) this.give('fus10');
+        if (fcnt >= 44) this.give('fus44');
+        if (f.M1) this.give('fusM1');
+        if (f.M22) this.give('fusM22');
+        if (f.M23) this.give('fusM23');
+        if (f.M24) this.give('fusM24');
+        if (f.M26) this.give('fusM26');
+        if (f.M44) this.give('fusM44');
+      }
+
+      /* 外典：门、椅子、守则 06 */
+      if (sys.gmSeen) this.give('gmdoor');
+      if (sys.gmFace) {
+        this.give('gmface');
+        if (sys.gmRule) this.give('gmrule');
+        if (sys.gmSeat === 'sit') this.give('gmsit');
+        if (sys.gmSeat === 'close') this.give('gmclose');
       }
 
       /* 疯 */

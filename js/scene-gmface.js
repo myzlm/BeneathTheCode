@@ -95,6 +95,7 @@
         return;
       }
       const token = ++this.token;
+      if (!force) S.sys.gmSeen = true;
       this.stage = 'text';
       $('#gm-text').textContent = '';
       $('#gm-text').classList.remove('on');

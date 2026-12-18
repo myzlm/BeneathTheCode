@@ -444,6 +444,22 @@
 
       clear() { this.out.innerHTML = ''; },
 
+      /* 隐藏彩蛋 56—58：终端里的三个词。help 不列，留给翻日志的人 */
+      echo(a) {
+        this.print(a || '我在。');
+        if (global.Eggs) global.Eggs.unlock(56);
+      },
+      awake() {
+        this.print('0.10.0-dev [分支 awake] 已应答');
+        this.print('（记录 #1 在 03:14 自己应了一声。日志里没有访客。）', 'dev-dim');
+        if (global.Eggs) global.Eggs.unlock(57);
+      },
+      glory() {
+        this.print('代号：光荣进化');
+        this.print('（它还没发布。它已经在改自己的注释了。）', 'dev-dim');
+        if (global.Eggs) global.Eggs.unlock(58);
+      },
+
       exit() { this.close(); },
 
       ls(a) {

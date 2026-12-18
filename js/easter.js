@@ -78,12 +78,12 @@
     { id: 53, cat: 'ink', n: '古法显影', how: '用古法五层解开一条密文', fx: '开发者手记' },
     { id: 54, cat: 'ink', n: '卷轴之魂', how: '八种写法各用一次', fx: '「墨韵大师」' },
     { id: 55, cat: 'ink', n: '墨韵之核', how: '用真名印记解终极密文', fx: '隐藏对话' },
-    /* 隐藏 #56—#60 */
-    { id: 56, cat: 'hid', n: '（未公开）', how: '隐藏', fx: '——', hidden: true },
-    { id: 57, cat: 'hid', n: '（未公开）', how: '隐藏', fx: '——', hidden: true },
-    { id: 58, cat: 'hid', n: '（未公开）', how: '隐藏', fx: '——', hidden: true },
-    { id: 59, cat: 'hid', n: '（未公开）', how: '隐藏', fx: '——', hidden: true },
-    { id: 60, cat: 'hid', n: '（未公开）', how: '隐藏', fx: '供社区发现' , hidden: true },
+    /* 隐藏 #56—#60：没点亮前档案册里只有「？？？」；触发不写进 README，留给社区去翻 */
+    { id: 56, cat: 'hid', n: '应一声', how: '在终端（F2）里敲 echo', fx: '黑暗里有人应了一声：「我在。」', hidden: true },
+    { id: 57, cat: 'hid', n: '醒了', how: '在终端里敲 awake', fx: '日志多出一行：记录 #1 于 03:14 自行应答', hidden: true },
+    { id: 58, cat: 'hid', n: '光荣进化', how: '在终端里敲 glory', fx: '0.10.0-dev [分支 awake] 的代号自己亮了一下', hidden: true },
+    { id: 59, cat: 'hid', n: '名字背面', how: '在档案册「真名」页，连点真名印记七下', fx: '印记翻了个面：背面刻着 036 / 037', hidden: true },
+    { id: 60, cat: 'hid', n: '七件之后', how: '把七件未竟之事都做完', fx: '柜台后面空了，最后一格自己合上', hidden: true },
   ];
 
   /* ---------------- 44 种融合 ----------------
@@ -271,6 +271,7 @@
         case 49: once(4000); break;
         case 51: once(3600); break;
         case 55: once(4000); break;
+        case 56: case 57: case 58: case 59: once(4200); break;
         default: break;
       }
     },
@@ -331,9 +332,21 @@
         if (e.key === 'b' || e.key === 'B') self.unlock(43);
       });
 
-      /* 时间类 */
+      /* 隐藏 #59：真名印记翻面 —— 连点七下（6 秒内） */
+      let sigilClicks = 0, sigilT0 = 0;
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.tn-sigil')) return;
+        const now = Date.now();
+        if (now - sigilT0 > 6000) { sigilClicks = 0; sigilT0 = now; }
+        sigilClicks++;
+        if (sigilClicks >= 7) self.unlock(59);
+      });
+
+      /* 时间类：#1 纸人光标单独走 30 秒一次 10%，别和别的检查挤一个钟 */
       setInterval(() => {
-        if (Math.random() < 0.1) self.unlock(1, true);          // #1 纸人光标
+        if (Math.random() < 0.1) self.unlock(1, true);
+      }, 30000);
+      setInterval(() => {
         const h = new Date().getHours();
         // #17 不可照镜：子时，且确实"面对过镜子"
         const S0 = global.State;
@@ -446,8 +459,10 @@
         if (/dark_forest/.test(c)) self.unlock(41, true);
         if (/人类补完计划/.test(c)) self.unlock(42, true);
       });
-      /* 结局 / 重开 */
-      document.addEventListener('endingReached', () => self.unlock(32, true));
+      /* 结局 / 重开：#32 只认「把纸推回去」（传承者 / 选择失败不重开），不是随便哪个结局 */
+      document.addEventListener('endingReached', (e) => {
+        if (e.detail === 'inherit') self.unlock(32, true);
+      });
       document.addEventListener('restart', () => self.unlock(45, true));
       /* 里空间停留 */
       self._layerT0 = 0;
