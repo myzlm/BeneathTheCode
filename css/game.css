@@ -8081,3 +8081,129 @@ body.oj-open #nt-hint { display: none !important; }
   .cs-oldman { width: min(160px, 26vw); bottom: 24%; }
   .cs-oldman-shadow { width: 82%; height: 14px; }
 }
+
+/* ------------------------------------------------------------
+   G. 结局画册 · 外典那一格
+   ------------------------------------------------------------ */
+.en-hidden {
+  margin-top: 16px; padding: 12px 14px 13px; border: 1px dashed rgba(90, 130, 100, .28);
+  background: rgba(10, 22, 15, .35); opacity: .62;
+}
+.en-hidden.open { opacity: 1; border-color: rgba(120, 180, 130, .5); background: rgba(16, 34, 22, .5); }
+.en-hidden.seen { border-style: solid; border-color: rgba(160, 210, 160, .55); }
+.en-hidden-top { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-bottom: 6px; }
+.en-hidden-top span { font-family: var(--mono); font-size: 9px; letter-spacing: .34em; color: #4f6f59; }
+.en-hidden-top b { font-family: var(--serif); font-weight: 400; font-size: 13px; letter-spacing: .2em; color: #b9d1b4; }
+.en-hidden-top i { font-style: normal; font-family: var(--serif); font-size: 9px; letter-spacing: .16em; color: #506656; }
+.en-hidden em { display: block; font-style: normal; font-family: var(--serif); font-size: 10px; letter-spacing: .05em; color: #6f8a75; line-height: 1.9; }
+.en-hidden u { display: block; text-decoration: none; font-family: var(--mono); font-size: 9.5px; letter-spacing: .14em; color: #c9a45c; margin-top: 5px; }
+
+/* ------------------------------------------------------------
+   H. 外典 · GM 的面孔（隐藏终章）
+   ------------------------------------------------------------ */
+.fn-b[hidden], .gm-hint[hidden] { display: none !important; }
+.fn-b#fn-door { border-color: #3c5a44; color: #a6c4a8; }
+.fn-b#fn-door:hover { color: #eefae6; border-color: #7aa886; }
+
+#screen-gmface {
+  background:
+    radial-gradient(820px 560px at 50% 24%, rgba(36, 74, 52, .16), transparent 72%),
+    radial-gradient(1100px 760px at 50% 120%, rgba(4, 12, 8, .72), transparent 70%),
+    #010302;
+}
+.gm-page { position: absolute; inset: 0; overflow: auto; display: flex; align-items: flex-start; justify-content: center; }
+.gm-grain {
+  position: absolute; inset: 0; pointer-events: none; opacity: .55;
+  background:
+    repeating-linear-gradient(0deg, rgba(120, 200, 150, .022) 0 1px, transparent 1px 3px),
+    radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(0, 0, 0, .5));
+}
+.gm-inner { position: relative; width: min(860px, 92vw); padding: 46px 0 66px; margin: auto; }
+.gm-cap {
+  font-family: var(--mono); font-size: 10px; letter-spacing: .62em; text-indent: .62em;
+  color: #4f6b59; text-align: center; margin-bottom: 36px;
+}
+.gm-text {
+  font-family: var(--serif); font-size: clamp(14px, 1.5vw, 17px); line-height: 2.55; letter-spacing: .13em;
+  color: #b6c1b0; text-align: center; white-space: pre-line; text-shadow: 0 0 18px rgba(80, 130, 96, .16);
+  opacity: 0; transition: opacity .5s ease; min-height: 72px;
+}
+.gm-text.on { opacity: 1; }
+.gm-panel { display: none; margin: 26px auto 0; width: 100%; }
+.gm-panel.on { display: block; animation: gmIn .5s ease both; }
+@keyframes gmIn { from { opacity: 0; transform: translateY(10px); } }
+.gm-term, .gm-paper {
+  background: linear-gradient(180deg, rgba(7, 14, 10, .86), rgba(4, 9, 6, .86));
+  border: 1px solid #1e3327;
+  box-shadow: inset 0 0 34px rgba(0, 0, 0, .5), 0 0 0 1px rgba(0, 0, 0, .4);
+  padding: 16px 22px 18px;
+}
+.gm-term { font-family: var(--mono); font-size: 12px; line-height: 2.05; color: #7e9d88; letter-spacing: .03em; }
+.gm-paper { font-family: var(--serif); font-size: 13.5px; line-height: 2.35; color: #a9b8a6; letter-spacing: .08em; }
+.gm-paper > b {
+  display: block; color: #d5e2c8; font-weight: 400; letter-spacing: .34em;
+  margin-bottom: 8px; font-size: 12.5px;
+}
+.gm-list { margin: 0; padding-left: 1.7em; }
+.gm-list li { padding-left: 4px; }
+.gm-list li::marker { color: #4f6b59; font-family: var(--mono); font-size: 11px; }
+.gm-list li.cross { color: #566b5b; text-decoration: line-through; text-decoration-color: rgba(180, 110, 70, .5); }
+.gm-term-h {
+  font-size: 10px; letter-spacing: .38em; color: #47614f; margin-bottom: 10px;
+  padding-bottom: 8px; border-bottom: 1px solid #16261d;
+}
+.gm-line { white-space: pre-wrap; word-break: break-word; }
+.gm-line.hi { color: #d3e6c4; }
+.gm-line.add { color: #a8d196; }
+.gm-line.dim { color: #4f6656; }
+.gm-term .gm-row { display: flex; justify-content: space-between; gap: 18px; padding: 3px 0; border-bottom: 1px dashed rgba(60, 90, 70, .18); }
+.gm-term .gm-row:last-child { border-bottom: 0; }
+.gm-term .gm-row span { color: #55705e; flex: 0 0 auto; letter-spacing: .18em; }
+.gm-term .gm-row b { color: #c3d3ba; font-weight: 400; text-align: right; word-break: break-all; }
+
+.gm-choice { display: none; flex-direction: column; gap: 8px; margin-top: 22px; }
+.gm-choice.on { display: flex; animation: gmIn .45s ease both; }
+.gm-q { font-family: var(--serif); font-size: 12.5px; letter-spacing: .22em; color: #6d8a75; text-align: center; margin-bottom: 6px; }
+.gm-opt {
+  display: flex; flex-direction: column; gap: 3px; text-align: left; cursor: pointer;
+  background: rgba(8, 16, 11, .62); border: 1px solid #203527; padding: 12px 20px; transition: .25s;
+}
+.gm-opt b { font-family: var(--serif); font-size: 13.5px; letter-spacing: .1em; color: #c3d1ba; font-weight: 400; }
+.gm-opt span { font-family: var(--mono); font-size: 9.5px; letter-spacing: .08em; color: #587060; }
+.gm-opt:hover { border-color: #4a6d54; background: rgba(24, 46, 32, .45); transform: translateX(3px); }
+.gm-opt:hover b { color: #edf7e4; }
+.gm-opt.gm-none { margin-top: 2px; opacity: .84; }
+.gm-rulebox { display: flex; gap: 8px; margin-top: 4px; }
+.gm-rulebox input {
+  flex: 1 1 auto; min-width: 0; background: rgba(4, 10, 6, .85); border: 1px solid #203527; color: #d3e6c4;
+  font-family: var(--serif); font-size: 13px; letter-spacing: .08em; padding: 11px 14px; outline: none; transition: border-color .25s;
+}
+.gm-rulebox input::placeholder { color: #43594a; letter-spacing: .06em; }
+.gm-rulebox input:focus { border-color: #567a5f; }
+.gm-rulebox button {
+  flex: 0 0 auto; background: rgba(24, 46, 32, .5); border: 1px solid #35543f; color: #bcd0b2;
+  font-family: var(--serif); font-size: 12px; letter-spacing: .22em; padding: 0 18px; cursor: pointer; transition: .25s;
+}
+.gm-rulebox button:hover { color: #effae6; border-color: #6b9a78; background: rgba(36, 70, 48, .6); }
+.gm-btns { display: none; justify-content: center; gap: 10px; margin-top: 28px; flex-wrap: wrap; }
+.gm-btns.on { display: flex; animation: gmIn .5s ease both; }
+.gm-b {
+  background: transparent; border: 1px solid #2a4433; color: #93b09a; font-family: var(--serif);
+  font-size: 11.5px; letter-spacing: .24em; padding: 11px 20px; cursor: pointer; transition: .25s;
+}
+.gm-b:hover { color: #eefae6; border-color: #6b9a78; }
+.gm-hint { font-family: var(--mono); font-size: 9.5px; letter-spacing: .24em; color: #3e5545; text-align: center; margin-top: 30px; }
+
+@media (max-width: 640px) {
+  .gm-inner { width: 92vw; padding: 30px 0 50px; }
+  .gm-term { padding: 12px 14px; font-size: 10.5px; line-height: 1.95; }
+  .gm-paper { padding: 13px 14px; font-size: 12.5px; }
+  .gm-rulebox { flex-direction: column; }
+  .gm-rulebox button { padding: 10px 14px; }
+  .gm-term .gm-row { flex-direction: column; gap: 0; }
+  .gm-term .gm-row b { text-align: left; }
+}
+/* 外典里不挂"禁忌之夜"的暗红边——这间机房只有绿的显示器 */
+body.gmface-open.fus-M16::after,
+body.gmface-open.fus-M20::after,
+body.gmface-open.fus-M22::after { display: none; }

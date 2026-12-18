@@ -49,6 +49,22 @@
         if (global.Archive) global.Archive.show();
       });
       $('#fn-file').addEventListener('click', () => this.file());
+      const door = $('#fn-door');
+      if (door) door.addEventListener('click', () => {
+        if (global.GMFace) global.GMFace.start();
+      });
+    },
+
+    /* 外典的门：彩蛋 #50 + 回响之核 + 回响之后，三样齐了才浮出来 */
+    gate() {
+      const b = $('#fn-door');
+      if (!b) return;
+      const ok = !!(global.GMFace && global.GMFace.ready(global.State));
+      b.hidden = !ok;
+      if (ok) {
+        const seen = !!(global.State.sys && global.State.sys.gmFace);
+        b.textContent = seen ? '再推开那扇门' : '推开那扇门';
+      }
     },
 
     async start(force) {
@@ -61,6 +77,8 @@
       this._sealed = false;
       const rt = $('#fn-restart');
       if (rt) { rt.textContent = '重 开'; rt.removeAttribute('data-seal'); }
+      const dr = $('#fn-door');
+      if (dr) { dr.hidden = true; dr.textContent = '推开那扇门'; }
       $('#fn-wrap').dataset.stage = 'text';
       $('#fn-text').textContent = '';
       $('#fn-card').classList.remove('on');
@@ -286,6 +304,7 @@
       global.Endings.checkLoop(S);
       global.Endings.mark(id);
       this.record(e);
+      this.gate();
       if (global.Snd) { try { global.Snd.tone(196, 1.6, { type: 'sine', gain: 0.05 }); } catch (err) {} }
       Toast.show('「感谢你的回响。」', 3600);
     },
@@ -362,6 +381,12 @@
     file() {
       const r = this._rec || {};
       const e = global.Endings.get(r.ending) || { name: '未命名', text: () => '' };
+      const sy = (global.State && global.State.sys) || {};
+      const gm = sy.gmFace
+        ? ['', '———————————————', '外典：GM 的面孔（已见过）',
+            '留给下一间店的一条规矩：' + (sy.gmRule ? '『' + sy.gmRule + '』' : '（未写，照旧。）'),
+            '椅子：' + (sy.gmSeat === 'sit' ? '你坐下了' : sy.gmSeat === 'close' ? '你把它推回桌下' : '—')]
+        : [];
       const body = [
         '《代码之下》 · 回响记录',
         '———————————————',
@@ -384,7 +409,7 @@
         '—— 或者，给别人看。',
         '',
         '「感谢你的回响。」',
-      ].join('\r\n');
+      ].concat(gm).join('\r\n');
       const blob = new Blob([body], { type: 'text/plain;charset=utf-8' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);

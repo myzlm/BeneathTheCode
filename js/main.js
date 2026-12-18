@@ -27,6 +27,7 @@
     case: 'night',
     oj: 'ch2',
     end: 'final', final: 'final',
+    gmface: 'deep',
   };
   const TENSION_OF = {
     chase: 0.82, deep: 0.56, root: 0.56, anomaly: 0.66,
@@ -34,6 +35,7 @@
     counter: 0.4, ch2: 0.44, moyun: 0.3, final: 0.48,
     paper: 0.6, night: 0.32, hands: 0.36, verify: 0.56,
     hollow: 0.68, tide: 0.44, street: 0.46, duty: 0.42,
+    gmface: 0.5,
   };
 
   const App = {
@@ -48,7 +50,7 @@
       if (name === 'counter' || name === 'lock') inv.classList.add('on');
       else inv.classList.remove('on');
       // 侧边坞只在这间屋子里出现（序章、下载页、终章、卷轴里都不该有）
-      const outside = ['mail', 'download', 'login', 'contract', 'dark', 'doll', 'final', 'moyun', 'end', 'space', 'duty', 'street', 'night', 'verify', 'case', 'oj'];
+      const outside = ['mail', 'download', 'login', 'contract', 'dark', 'doll', 'final', 'gmface', 'moyun', 'end', 'space', 'duty', 'street', 'night', 'verify', 'case', 'oj'];
       document.body.classList.toggle('in-game', outside.indexOf(name) < 0);
 
       // 配乐：同一首不重起，换首就交叉淡变
@@ -846,6 +848,27 @@
       if (!document.querySelector('#sp-shift')) throw new Error('no shift');
       log.push('relics=35 figs=6 cases=8');
     });
+    run('GMFace', () => {
+      if (!global.GMFace) throw new Error('no GMFace');
+      const E = global.Eggs;
+      if (!E) throw new Error('no Eggs');
+      const bu = E.unlocked, bf = E.fused;
+      const S = { sys: {} };
+      E.unlocked = {}; E.fused = {};
+      if (GMFace.ready(S)) throw new Error('空档不该开门');
+      E.unlocked = { 50: 1 };
+      if (GMFace.ready(S)) throw new Error('缺融合不该开门');
+      E.fused = { M26: 1 };
+      if (GMFace.ready(S)) throw new Error('缺回响之后不该开门');
+      E.fused = { M26: 1, M44: 1 };
+      if (!GMFace.ready(S)) throw new Error('三样齐了该开门');
+      if (GMFace.progress(S) !== 3) throw new Error('progress=' + GMFace.progress(S));
+      E.unlocked = bu; E.fused = bf;
+      ['gm-text', 'gm-panel', 'gm-choice', 'gm-btns', 'fn-door'].forEach((id) => {
+        if (!document.getElementById(id)) throw new Error('missing #' + id);
+      });
+      log.push('gmface 3/3 ok');
+    });
     run('Duel', () => {
       if (!global.Duel) throw new Error('no Duel');
       for (let i = 0; i < 24; i++) {
@@ -1249,6 +1272,15 @@
             App.show('final');
             if (qs.get('c')) State.finalChoice = qs.get('c');
             global.Final.start(qs.get('c'));
+            break;
+          case 'gmface':
+            State.sys = State.sys || {};
+            if (qs.get('force') === '1' && global.Eggs) {
+              for (let i = 1; i <= 60; i++) global.Eggs.unlock(i, true);
+              global.Eggs.checkFusions();
+            }
+            App.show('gmface');
+            global.GMFace.start(qs.get('force') === '1');
             break;
           case 'persp':
             App.show('counter');

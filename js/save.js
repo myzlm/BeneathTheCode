@@ -60,6 +60,7 @@
     space: '里间',
     moyun: '墨云',
     final: '终章',
+    gmface: '外典',
     end: '结局',
   };
 

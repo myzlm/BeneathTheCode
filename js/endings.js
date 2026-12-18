@@ -516,7 +516,24 @@
       }).join('') + '</div>' +
         '<div class="en-count">已抵达 ' + got.length + ' / ' + ENDINGS.length + '　·　记忆物件 ' +
         st.relics + ' / ' + st.total + '　·　读过 ' + st.read + ' / ' + st.total + '</div>' +
+        this.hiddenLine() +
         this.bookLine();
+    },
+
+    /* 外典那一格：不在 23 个结局里，压在最底下 */
+    hiddenLine() {
+      const G = global.GMFace;
+      if (!G) return '';
+      const S = global.State || {};
+      const n = G.progress ? G.progress(S) : 0;
+      const seen = !!(S.sys && S.sys.gmFace);
+      const st = seen ? '已推开门 · 已见过'
+        : n >= 3 ? '条件已齐 · 去终章推开那扇门'
+          : '未成形（' + n + ' / 3）';
+      return '<div class="en-hidden' + (n >= 3 ? ' open' : '') + (seen ? ' seen' : '') + '">' +
+        '<div class="en-hidden-top"><span>外 典</span><b>GM 的 面 孔</b><i>不 在 二 十 三 格 里</i></div>' +
+        '<em>门槛：彩蛋 #50「GM 的面孔」 · 融合 M26「回响之核」 · 融合 M44「回响之后」</em>' +
+        '<u>' + st + '</u></div>';
     },
   };
 
