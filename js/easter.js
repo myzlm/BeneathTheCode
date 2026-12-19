@@ -492,16 +492,16 @@
       this.save();
     },
 
-    /* ---------------- 给档案册用的列表 ---------------- */
+    /* ---------------- 给档案册用的列表 ----------------
+       没见过的，这一页只留编号与三个问号：不写名字，不写怎么碰见，也不写碰见之后会怎样。 */
     listHTML() {
       return Object.keys(CAT).map((cat) => {
         const rows = this.byCat(cat).map((e) => {
           const on = !!this.unlocked[e.id];
-          const hide = e.hidden && !on;
           return '<div class="eg-row ' + (on ? 'on' : '') + '">' +
             '<span class="eg-no">' + String(e.id).padStart(2, '0') + '</span>' +
-            '<span class="eg-n">' + (hide ? '？？？' : e.n) + '</span>' +
-            '<span class="eg-how">' + (hide ? '隐藏' : e.how) + '</span>' +
+            '<span class="eg-n">' + (on ? e.n : '？？？') + '</span>' +
+            '<span class="eg-how">' + (on ? e.how : '未 见') + '</span>' +
             '<span class="eg-fx">' + (on ? e.fx : '') + '</span>' +
             '</div>';
         }).join('');
@@ -511,6 +511,7 @@
       }).join('');
     },
 
+    /* 未成形的融合：只留编号（与等级那条色），不交代要哪几个彩蛋、不交代后果 */
     fusionHTML() {
       const rows = FUSIONS.map((f) => {
         const on = !!this.fused[f.id];
@@ -520,8 +521,8 @@
         return '<div class="fu-row ' + (on ? 'on' : '') + ' fu-lv' + lv + '">' +
           '<span class="fu-id">' + f.id + '</span>' +
           '<span class="fu-n">' + (on ? f.n : '未成形') + '</span>' +
-          '<span class="fu-need">' + needTxt + '</span>' +
-          '<span class="fu-eff">' + (on ? f.eff : '需要 ' + f.need.length + ' 个彩蛋') + '</span>' +
+          '<span class="fu-need">' + (on ? needTxt : '—') + '</span>' +
+          '<span class="fu-eff">' + (on ? f.eff : '—') + '</span>' +
           '<span class="fu-see">' + (on ? '<button class="fu-play" data-fus="' + f.id + '">回 响</button>' : '') + '</span>' +
           '</div>';
       }).join('');

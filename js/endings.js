@@ -502,16 +502,12 @@
       const st = global.Memory ? global.Memory.stats() : { read: 0, relics: 0, total: 35 };
       return '<div class="en-list">' + ENDINGS.map((e) => {
         const on = got.indexOf(e.id) >= 0;
-        /* 此刻这一局，走这条路还走得到吗 */
-        let ready = false;
-        try { ready = !!(e.test && global.State && e.test(global.State)); } catch (err) { ready = false; }
-        return '<div class="en-row ' + (on ? 'on' : '') + (ready && !on ? ' reach' : '') +
+        return '<div class="en-row ' + (on ? 'on' : '') +
           '" style="--en:' + e.color + '">' +
           '<span class="en-no">' + String(e.no).padStart(2, '0') + '</span>' +
           '<span class="en-body"><b>' + (on ? e.name : '？？？') + '</b>' +
-          '<i>' + e.tone + '</i>' +
+          '<i>' + (on ? e.tone : '—') + '</i>' +
           '<em>' + (on ? e.trig : '未抵达') + '</em>' +
-          (ready && !on ? '<u>此刻可达</u>' : '') +
           '</span></div>';
       }).join('') + '</div>' +
         '<div class="en-count">已抵达 ' + got.length + ' / ' + ENDINGS.length + '　·　记忆物件 ' +
@@ -520,20 +516,23 @@
         this.bookLine();
     },
 
-    /* 外典那一格：不在 23 个结局里，压在最底下 */
+    /* 外典那一格：不在 23 个结局里，压在最底下。
+       没到的时候不写门槛，也不说差几样——只留编号与三个问号。
+       三样齐了，才多一句门在哪儿。 */
     hiddenLine() {
       const G = global.GMFace;
       if (!G) return '';
       const S = global.State || {};
       const n = G.progress ? G.progress(S) : 0;
       const seen = !!(S.sys && S.sys.gmFace);
-      const st = seen ? '已推开门 · 已见过'
-        : n >= 3 ? '条件已齐 · 去终章推开那扇门'
-          : '未成形（' + n + ' / 3）';
-      return '<div class="en-hidden' + (n >= 3 ? ' open' : '') + (seen ? ' seen' : '') + '">' +
-        '<div class="en-hidden-top"><span>外 典</span><b>GM 的 面 孔</b><i>不 在 二 十 三 格 里</i></div>' +
-        '<em>门槛：彩蛋 #50「GM 的面孔」 · 融合 M26「回响之核」 · 融合 M44「回响之后」</em>' +
-        '<u>' + st + '</u></div>';
+      const open = n >= 3;
+      const line = seen ? '已推开门 · 已见过'
+        : open ? '终章之后，还有一扇门'
+          : '还 没 有 到';
+      return '<div class="en-hidden' + (open ? ' open' : '') + (seen ? ' seen' : '') + '">' +
+        '<div class="en-hidden-top"><span>外 典</span><b>' + ((open || seen) ? 'GM 的 面 孔' : '？ ？ ？') +
+        '</b><i>不 在 二 十 三 格 里</i></div>' +
+        '<u>' + line + '</u></div>';
     },
   };
 

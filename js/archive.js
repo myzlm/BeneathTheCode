@@ -278,14 +278,14 @@
           '<div class="ach-t">' +
             '<span class="ach-n"><em class="ach-c" style="color:' + cat + '">' + d.cat + '</em>' +
               (got ? d.name : '？ ？ ？') + '</span>' +
-            '<span class="ach-d">' + (got ? d.desc : d.hint) + '</span>' +
+            '<span class="ach-d">' + (got ? d.desc : '——') + '</span>' +
             (got ? '<span class="ach-at">' + d.at + '</span>' : '') +
           '</div>' +
           '<i class="ach-s">' + (got ? '已 记' : '未 记') + '</i>' +
         '</div>';
       });
-      h += '</div><div class="ar-note">未记的那几行，写的是怎么记上它。<br>' +
-        '已经记上的，写的是记上它的时候，店里是什么样子。</div>';
+      h += '</div><div class="ar-note">未记的那几行，只有一条横线——不写怎么记上它。<br>' +
+        '记上了，才写得出那是哪天、店里什么样子。</div>';
       return h;
     },
 
