@@ -281,16 +281,36 @@
     return ev;
   }
 
-  function hint(st) {
+  /* ---------------- 现在该做什么（两边各自的提示） ---------------- */
+  function stepOf(st) {
+    if (!st) return 0;
+    if (st.phase === 'done') return 4;
+    if (st.phase === 'seam') return 3;
+    if (isHidden(st.R, st.pos) || isHidden(st.R, EXIT)) return 1;
+    return 2;
+  }
+  function tipOut(st) {
     if (!st) return '';
     if (st.phase === 'done') return '缝 开 了。';
-    if (st.phase === 'seam') return '它 在「醒」格。两 边 同 时 按 住，别 松。';
-    if (isHidden(st.R, st.pos)) return '「' + nameOf(st.pos) + '」压 在 叠 影 里，六 面 都 推 不 开。转 一 格，把 它 放 出 来。';
-    if (!st.firstRot) return '六 面 叠 在 一 起，谁 也 出 不 去。转 一 格，把 它 放 到 影 子 外 面。';
-    if (st.tutorial && st.moves === 0) return '看 它 脚 下 那 面：四 条 亮 棱 通 向 四 个 能 去 的 格。挑 一 个 报 给 它。';
-    if (hiddenAxis(st.R) === axisOf(EXIT)) return '「醒」被 叠 住 了。再 转 一 格，把 叠 影 换 到 别 的 轴 上。';
-    return '它 要 踩 着 亮 棱 走 到「醒」。叠 影 不 能 是「醒」，也 不 能 是 它 自 己。';
+    if (st.phase === 'seam') return '它 到「醒」了。这 边 按 住「对 齐」，那 边 按 住「推 开」，一 起 别 松。';
+    if (stepOf(st) === 1) {
+      if (isHidden(st.R, st.pos)) return '「' + nameOf(st.pos) + '」被 叠 影 压 住 了。翻 一 格（或 拖 动 看），把 它 放 出 来。';
+      return '「醒」被 叠 影 压 住 了。翻 一 格，把 叠 影 换 到 别 的 轴 上。';
+    }
+    const ps = passable(st.R, st.pos);
+    return '点 一 条 亮 棱（→ 格 名）报 给 匣 内；等 它 推 门：' + ps.map(nameOf).join(' / ') + '。';
   }
+  function tipIn(st) {
+    if (!st) return '等 影 外 那 台 对 影 台。';
+    if (st.phase === 'done') return '缝 开 了。';
+    if (st.phase === 'seam') return '到「醒」了。按 住「推 开」，等 那 边 一 起。';
+    if (stepOf(st) === 1) {
+      if (isHidden(st.R, st.pos)) return '叠 影 压 着 这 一 格，六 面 都 推 不 开。等 影 外 转 一 格。';
+      return '「醒」被 叠 影 压 着。等 影 外 转 一 格，再 走。';
+    }
+    return '等 影 外 报 格 名（它 点 亮 棱，这 边 会 亮 起 那 扇 门），照 着 推。';
+  }
+  function hint(st) { return tipOut(st); }
 
   /* ---------------- 投影：4D → 3D → 2D ---------------- */
   const CORNERS = [];
@@ -412,6 +432,7 @@
     isNeighbor: isNeighbor, isSeam: isSeam, neighbors: neighbors,
     passable: passable, hiddenPair: hiddenPair, isHidden: isHidden,
     newState: newState, apply: apply, completeHold: completeHold, idle: idle, hint: hint,
+    stepOf: stepOf, tipOut: tipOut, tipIn: tipIn,
     CORNERS: CORNERS, cellCorners: cellCorners, faceCorners: faceCorners,
     VIEW: VIEW, shadow: shadow,
     makeLink: makeLink, CH_NAME: CH_NAME,

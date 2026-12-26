@@ -353,3 +353,49 @@
 /* 终章里那条没有标记的线 */
 #fn-cross { border-style: dashed; color: #8a9a8e; border-color: #3a4c42; }
 #fn-cross:hover { color: #d9e8dc; border-color: #6b8a75; }
+
+/* ============================================================
+   v2 · 对影台：衔接、拖动、报路、开场
+   ============================================================ */
+.xc-stage-wrap { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.xc-stage-wrap.drag { cursor: grabbing; }
+.xc-sayhit { fill: transparent; pointer-events: auto; cursor: pointer; }
+.xc-svg text.xc-seamlab[data-say] { pointer-events: auto; cursor: pointer; }
+.xc-svg text.xc-seamlab[data-say]:hover,
+.xc-sayhit:hover + .xc-seamlab { fill: #fff; }
+.xc-stage-cap.say { color: #ffe0a0; }
+
+.xc-intro {
+  position: absolute; inset: 0; z-index: 9; display: none;
+  align-items: center; justify-content: center; padding: 22px;
+  background: rgba(2, 4, 3, .94);
+}
+.xc-intro.on { display: flex; }
+.xc-icard {
+  width: min(560px, 92vw); max-height: 86vh; overflow: auto;
+  padding: 22px 26px 16px;
+  border: 1px solid rgba(140, 180, 160, .3); background: #060b08;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .75);
+}
+.xc-itag {
+  font-family: var(--mono); font-size: 9px; letter-spacing: .3em; color: #5d7a68;
+  padding-bottom: 10px; border-bottom: 1px dashed rgba(120, 160, 140, .2);
+}
+.xc-ilines { min-height: 150px; padding: 12px 0 4px; }
+.xc-ili {
+  font-family: var(--serif); font-size: 14.5px; line-height: 2.05; letter-spacing: .07em;
+  color: #8fa596; opacity: .6; margin: 2px 0;
+}
+.xc-ili.cur { color: #e6f0e8; opacity: 1; animation: xcLogIn .35s ease both; }
+.xc-ibtns { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.xc-iskip {
+  background: transparent; border: 0; border-bottom: 1px dashed rgba(120, 160, 140, .34);
+  padding: 2px 0; font-family: var(--mono); font-size: 9.5px; letter-spacing: .16em;
+  color: #7f9585; cursor: pointer;
+}
+.xc-iskip:hover { color: #d6ecd9; }
+@media (max-width: 520px) {
+  .xc-icard { padding: 16px 16px 12px; }
+  .xc-ili { font-size: 13px; line-height: 1.95; }
+  .xc-ilines { min-height: 120px; }
+}

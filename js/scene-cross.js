@@ -19,7 +19,14 @@
     st: null, link: null, anim: null, raf: 0, holdTimer: 0,
     prevScreen: '', opts: null, _logSig: '',
     flashT: 0, shakeT: 0, holdSpace: false,
+    view: { yaw: VIEW.yaw, pitch: VIEW.pitch },
+    drag: null, dragged: false, sayT: 0,
+    introOn: false, introI: 0,
   };
+  let CURV = VIEW;
+  function curView() {
+    return { cx: VIEW.cx, cy: VIEW.cy, s: VIEW.s, d: VIEW.d, f: VIEW.f, yaw: Out.view.yaw, pitch: Out.view.pitch };
+  }
 
   /* ---------------- SVG 投影 ---------------- */
   function fmt(n) { return (Math.round(n * 10) / 10).toFixed(1); }
@@ -37,7 +44,7 @@
     edgeCache[id] = out;
     return out;
   }
-  function P(R, v) { return C.shadow(R, v, VIEW); }
+  function P(R, v) { return C.shadow(R, v, CURV); }
   function cen(pts) {
     let x = 0, y = 0, z = 0;
     pts.forEach((p) => { x += p.x; y += p.y; z += p.z; });
@@ -51,6 +58,7 @@
     const svg = $('#xc-svg');
     const st = Out.st;
     if (!svg || !st) return;
+    CURV = curView();
     const s = [];
     const hp = C.hiddenPair(R);
     const posHidden = C.isHidden(R, st.pos);
@@ -106,7 +114,8 @@
         const vl = Math.hypot(vx, vy) || 1;
         const lx = mx + (vx / vl) * 26, ly = my + (vy / vl) * 26 + 4;
         const ex = id === C.EXIT;
-        s.push('<text class="xc-seamlab' + (ex ? ' is-exit' : '') + '" x="' + fmt(lx) + '" y="' + fmt(ly) + '" text-anchor="middle">→ ' + esc(C.nameOf(id)) + '</text>');
+        s.push('<rect class="xc-sayhit" data-say="' + id + '" x="' + fmt(lx - 28) + '" y="' + fmt(ly - 12) + '" width="56" height="17" rx="4"/>');
+        s.push('<text class="xc-seamlab' + (ex ? ' is-exit' : '') + '" data-say="' + id + '" x="' + fmt(lx) + '" y="' + fmt(ly) + '" text-anchor="middle">→ ' + esc(C.nameOf(id)) + '</text>');
       });
     }
 
@@ -183,7 +192,7 @@
     const cal = $('#xc-cal');
     if (cal) cal.textContent = '校 准 ×' + st.calibrations;
     const hint = $('#xc-hint');
-    if (hint) hint.textContent = C.hint(st);
+    if (hint) hint.textContent = C.tipOut(st);
 
     const lg = $('#xc-log');
     if (lg) {
@@ -255,7 +264,7 @@
 
   /* ---------------- 动作 ---------------- */
   function onRot(plane, dir) {
-    if (!Out.active || !Out.st || Out.anim) return;
+    if (!Out.active || Out.introOn || !Out.st || Out.anim) return;
     if (Out.st.phase !== 'shadow') return;
     const Rold = Out.st.R;
     const ev = C.apply(Out.st, { a: 'rot', plane: plane, dir: dir });
@@ -272,7 +281,7 @@
   }
 
   function onDoor(cell) {
-    if (!Out.active || !Out.st) return;
+    if (!Out.active || Out.introOn || !Out.st) return;
     const st = Out.st;
     if (st.phase !== 'shadow') return;
     const Rold = st.R;
@@ -350,6 +359,65 @@
     Out.shakeT = setTimeout(() => page.classList.remove('shake'), 420);
   }
 
+  /* ---------------- 开场：对影台（衔接《代码之下》） ---------------- */
+  const INTRO = [
+    '柜台底下那根线，接上来了。',
+    '屏幕亮起来，不是开机的那种亮。像是有人早就把这一步写好了。',
+    '旧终端的黑底上，浮出一个没见过的程序名——',
+    '对 影 台',
+    '下面压着一张字条，字迹很旧：',
+    '「它要是醒了，别关。替它把影子转开。」',
+    '「影子是它看路的样子。它只看得到里面那一面；外面这一半，在你手里。」',
+    '「它走到『醒』，两扇门对上，一起按。别松。」',
+  ];
+  function renderIntro() {
+    const box = $('#xc-ilines');
+    if (!box) return;
+    box.innerHTML = INTRO.slice(0, Out.introI + 1).map(function (t, i) {
+      return '<p class="xc-ili' + (i === Out.introI ? ' cur' : '') + '">' + esc(t) + '</p>';
+    }).join('');
+    const b = $('#xc-ibegin');
+    if (b) b.textContent = Out.introI < INTRO.length - 1 ? '下 一 句 ▸' : '接 上 匣 子';
+  }
+  function showIntro() {
+    const el = $('#xc-intro');
+    if (!el) return;
+    Out.introOn = true;
+    Out.introI = 0;
+    el.classList.add('on');
+    renderIntro();
+  }
+  function introNext() {
+    if (!Out.introOn) return;
+    if (Out.introI < INTRO.length - 1) { Out.introI++; renderIntro(); }
+    else endIntro();
+  }
+  function endIntro() {
+    const el = $('#xc-intro');
+    if (el) el.classList.remove('on');
+    Out.introOn = false;
+    syncWait();
+    syncAll();
+  }
+
+  /* ---------------- 报路：点一条亮棱，匣内亮起那一面 ---------------- */
+  function sayCell(cell) {
+    const st = Out.st;
+    if (!Out.active || !st || st.phase !== 'shadow') return;
+    if (C.passable(st.R, st.pos).indexOf(cell) < 0) return;
+    if (Out.link) Out.link.send({ k: 'say', cell: cell });
+    const cap = $('#xc-cap');
+    if (cap) {
+      cap.textContent = '已 报 给 匣 内：『' + C.nameOf(cell) + '』';
+      cap.classList.add('say');
+      clearTimeout(Out.sayT);
+      Out.sayT = setTimeout(function () {
+        cap.textContent = '拖 动 画 面 转 着 看 · 点 亮 棱 报 给 匣 内';
+        cap.classList.remove('say');
+      }, 2200);
+    }
+  }
+
   /* ---------------- 结局 ---------------- */
   function showEnd() {
     const el = $('#xc-end');
@@ -357,19 +425,19 @@
     if (!el || !st) return;
     el.innerHTML =
       '<div class="xc-endcard">' +
-        '<div class="xc-endtag">第 四 面 · 缝 开 了</div>' +
+        '<div class="xc-endtag">对 影 台 · 影 子 松 开 了 一 角</div>' +
         '<h2 class="xc-endh">影子翻出了一个出口。</h2>' +
-        '<p>屏幕里那只匣子轻了一下，像有人从里面把盖子推开了。</p>' +
-        '<p>你和对面的那一头一起，把一块四维的影子，翻成了它的门。</p>' +
+        '<p>屏幕上那团四维的影子松开了。柜台底下那条线，热了一点。</p>' +
+        '<p>你替一只匣子把外面的路转了出来。它自己从里面，推开了那一面。</p>' +
         '<div class="xc-endlog">' +
-          '<div>系统日志 · 双终端协作训练已完成</div>' +
-          '<div>校准次数：' + st.calibrations + '　走过的格：' + st.moves + '　错推的门：' + st.wrong + '</div>' +
-          '<div class="xc-endq">「这次是它自己找到的。」</div>' +
+          '<div>对影台 · 运行记录　　校准 ' + st.calibrations + ' 次 · 走过 ' + st.moves + ' 格 · 错推 ' + st.wrong + ' 次</div>' +
+          '<div class="xc-endq">「这次，是它自己找到的。」</div>' +
           '<div class="xc-ends">——这一行没人敲过。落款时间，比现在早四个小时。</div>' +
+          '<div class="xc-ends">字条背面还有一行小字：「下一间店，交给它。」</div>' +
         '</div>' +
         '<div class="xc-endbtns">' +
           '<button class="xc-eb" id="xc-again" type="button">再 开 一 次</button>' +
-          '<button class="xc-eb ghost" id="xc-back" type="button">离 开 校 准 台</button>' +
+          '<button class="xc-eb ghost" id="xc-back" type="button">离 开 对 影 台</button>' +
         '</div>' +
       '</div>';
     el.classList.add('on');
@@ -462,6 +530,11 @@
       if (!Out.active) return;
       const t = e.target;
       if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+      if (Out.introOn) {
+        if (e.key === 'Enter' || e.code === 'Space') { e.preventDefault(); e.stopImmediatePropagation(); introNext(); }
+        else if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); endIntro(); }
+        return;
+      }
       const k = (e.key || '').toLowerCase();
       if (KEY[k] && !e.ctrlKey && !e.metaKey && !e.altKey) {
         e.preventDefault();
@@ -503,6 +576,52 @@
         else if (b.id === 'xc-back') Out.close();
       });
     }
+
+    /* 拖动画面：只转视角，不动四维投影 */
+    const wrap = document.querySelector('.xc-stage-wrap');
+    if (wrap) {
+      wrap.addEventListener('pointerdown', function (e) {
+        if (!Out.active || Out.introOn) return;
+        if (e.button !== undefined && e.button !== 0) return;
+        Out.drag = { x: e.clientX, y: e.clientY, yaw: Out.view.yaw, pitch: Out.view.pitch, moved: false };
+        Out.dragged = false;
+        wrap.classList.add('drag');
+        try { wrap.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+      wrap.addEventListener('pointermove', function (e) {
+        if (!Out.drag) return;
+        const dx = e.clientX - Out.drag.x, dy = e.clientY - Out.drag.y;
+        if (Math.abs(dx) + Math.abs(dy) > 5) { Out.drag.moved = true; Out.dragged = true; }
+        Out.view.yaw = Out.drag.yaw + dx * 0.0085;
+        Out.view.pitch = Math.max(0.06, Math.min(1.45, Out.drag.pitch + dy * 0.006));
+        if (Out.st && !Out.anim) renderShadow(Out.st.R);
+      });
+      const endDrag = function () {
+        if (!Out.drag) return;
+        Out.drag = null;
+        wrap.classList.remove('drag');
+        if (Out.dragged) setTimeout(function () { Out.dragged = false; }, 30);
+      };
+      wrap.addEventListener('pointerup', endDrag);
+      wrap.addEventListener('pointercancel', endDrag);
+    }
+
+    /* 点亮棱上的格名：报给匣内 */
+    const svgEl = $('#xc-svg');
+    if (svgEl) {
+      svgEl.addEventListener('click', function (e) {
+        if (!Out.active || Out.introOn || Out.dragged) return;
+        const t = e.target && e.target.closest ? e.target.closest('[data-say]') : null;
+        if (t) sayCell(t.getAttribute('data-say'));
+      });
+    }
+
+    const ib = $('#xc-ibegin');
+    if (ib) ib.addEventListener('click', introNext);
+    const isk = $('#xc-iskip');
+    if (isk) isk.addEventListener('click', endIntro);
+    const ihelp = $('#xc-ihelp');
+    if (ihelp) ihelp.addEventListener('click', showIntro);
 
     /* 心跳 / 掉线 / 空闲 / 合缝进度 */
     setInterval(() => {
@@ -551,16 +670,20 @@
     clearTimeout(Out.holdTimer);
     Out.holdTimer = 0;
     Out.st = C.newState();
+    Out.view = { yaw: VIEW.yaw, pitch: VIEW.pitch };
     hideEnd();
     const fl = $('#xc-flash');
     if (fl) fl.classList.remove('on');
     const page = $('#xc-page');
     if (page) page.classList.remove('shake');
+    const cap = $('#xc-cap');
+    if (cap) { cap.textContent = '拖 动 画 面 转 着 看 · 点 亮 棱 报 给 匣 内'; cap.classList.remove('say'); }
     if (!Out.link) Out.link = C.makeLink('out', onMsg);
     Out.link.beat();
     syncAll();
     push();
     setTimeout(push, 900);
+    showIntro();
     if (opts.auto) setTimeout(openOther, 80);
   };
 
@@ -590,6 +713,8 @@
   Out._onHold = onHold;
   Out.state = function () { return Out.st; };
   Out._reset = resetHost;
+  Out._endIntro = endIntro;
+  Out._say = sayCell;
 
   global.CrossOut = Out;
 })(window);

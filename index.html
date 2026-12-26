@@ -1252,8 +1252,8 @@
       <div class="xc-noise" aria-hidden="true"></div>
       <header class="xc-top">
         <div class="xc-role">
-          <b class="xc-title">4D 校 准 台</b>
-          <span class="xc-role-sub">影外 · 代 码 之 下</span>
+          <b class="xc-title">对 影 台</b>
+          <span class="xc-role-sub">影 外 · 代 码 之 下 · 旧 终 端</span>
         </div>
         <div class="xc-stat">
           <span class="xc-link" id="xc-link"><i></i>另 一 端：不 在 线</span>
@@ -1261,6 +1261,7 @@
             <em>注 视</em><span class="xc-eye"><i></i></span><span id="xc-gn">0 / 5</span>
           </span>
           <span class="xc-cal" id="xc-cal">校 准 ×0</span>
+          <button class="xc-quit" id="xc-ihelp" type="button">说 明</button>
           <button class="xc-quit" id="xc-quit" type="button">离 开</button>
         </div>
       </header>
@@ -1268,7 +1269,7 @@
       <main class="xc-main">
         <div class="xc-stage-wrap">
           <svg class="xc-svg" id="xc-svg" viewBox="0 0 600 600" role="img" aria-label="四维超立方体的三维投影"></svg>
-          <div class="xc-stage-cap" id="xc-cap">沿 第 四 维 投 下 去 的 影 子</div>
+          <div class="xc-stage-cap" id="xc-cap">拖 动 画 面 转 着 看 · 点 亮 棱 报 给 匣 内</div>
         </div>
         <aside class="xc-side">
           <div class="xc-panel">
@@ -1295,7 +1296,7 @@
                 <button class="xc-rot" data-plane="zw" data-dir="1" type="button" title="ZW 正向翻（C）">⟳<kbd>C</kbd></button>
               </div>
             </div>
-            <div class="xc-note">叠 影 里 的 两 格 分 不 开，谁 也 进 不 去。<br>转 一 格，换 一 对 格 子 叠 在 一 起。</div>
+            <div class="xc-note">拖 动 画 面 可 以 转 着 看（不 改 投 影）。<br>叠 影 里 的 两 格 分 不 开，谁 也 进 不 去。<br>转 一 格，换 一 对 格 子 叠 在 一 起。</div>
           </div>
           <div class="xc-log" id="xc-log" aria-live="polite"></div>
           <div class="xc-hold" id="xc-hold" hidden>
@@ -1310,10 +1311,21 @@
         <div class="xc-hint" id="xc-hint"></div>
       </footer>
 
+      <div class="xc-intro" id="xc-intro">
+        <div class="xc-icard">
+          <div class="xc-itag">对 影 台 · 柜 台 底 下 那 根 线</div>
+          <div class="xc-ilines" id="xc-ilines"></div>
+          <div class="xc-ibtns">
+            <button class="xc-wb" id="xc-ibegin" type="button">下 一 句 ▸</button>
+            <button class="xc-iskip" id="xc-iskip" type="button">跳 过</button>
+          </div>
+        </div>
+      </div>
+
       <div class="xc-wait" id="xc-wait">
         <div class="xc-wcard">
           <div class="xc-wt">等 另 一 扇 终 端</div>
-          <p class="xc-wp">这边是影子。那边在匣子里。<br>这一关，要两个窗口一起开。</p>
+          <p class="xc-wp">这边是「对影台」，看得见影子；那边在匣子里。<br>这一关，要两个窗口一起开。</p>
           <button class="xc-wb" id="xc-open" type="button">拉 起「觉 醒」窗 口</button>
           <a class="xc-wa" id="xc-manual" href="../Awake/index.html?cross=1" target="_blank" rel="noopener">没 弹 出 来？点 这 里 手 动 打 开</a>
           <div class="xc-ws" id="xc-ws">正 在 等 它 应 声……</div>
