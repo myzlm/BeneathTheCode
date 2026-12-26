@@ -460,6 +460,14 @@
         if (global.Eggs) global.Eggs.unlock(58);
       },
 
+      /* 联动：接上另一台终端（不列进 help，留给翻到这里的人） */
+      cross() {
+        if (!global.CrossOut) { this.print('E: 这一层没有校准台。', 'dev-err'); return; }
+        this.print('4D 校准台：接上了。', 'dev-dim');
+        this.close();
+        global.CrossOut.open({ auto: true });
+      },
+
       exit() { this.close(); },
 
       ls(a) {

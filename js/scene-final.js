@@ -53,6 +53,11 @@
       if (door) door.addEventListener('click', () => {
         if (global.GMFace) global.GMFace.start();
       });
+      /* 联动入口：柜台底下那条没有标记的线 */
+      const line = $('#fn-cross');
+      if (line) line.addEventListener('click', () => {
+        if (global.CrossOut) global.CrossOut.open({ auto: true, from: 'final' });
+      });
     },
 
     /* 外典的门：彩蛋 #50 + 回响之核 + 回响之后，三样齐了才浮出来 */

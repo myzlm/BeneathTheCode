@@ -28,6 +28,7 @@
     oj: 'ch2',
     end: 'final', final: 'final',
     gmface: 'deep',
+    cross: null,
   };
   const TENSION_OF = {
     chase: 0.82, deep: 0.56, root: 0.56, anomaly: 0.66,
@@ -50,7 +51,7 @@
       if (name === 'counter' || name === 'lock') inv.classList.add('on');
       else inv.classList.remove('on');
       // 侧边坞只在这间屋子里出现（序章、下载页、终章、卷轴里都不该有）
-      const outside = ['mail', 'download', 'login', 'contract', 'dark', 'doll', 'final', 'gmface', 'moyun', 'end', 'space', 'duty', 'street', 'night', 'verify', 'case', 'oj'];
+      const outside = ['mail', 'download', 'login', 'contract', 'dark', 'doll', 'final', 'gmface', 'moyun', 'end', 'space', 'duty', 'street', 'night', 'verify', 'case', 'oj', 'cross'];
       document.body.classList.toggle('in-game', outside.indexOf(name) < 0);
 
       // 配乐：同一首不重起，换首就交叉淡变
@@ -879,6 +880,57 @@
       });
       log.push('gmface 3/3 ok');
     });
+    /* ---- 联动 · 第四面：四维规则 + 投影 + 场景骨架 ---- */
+    run('Cross', () => {
+      const C = global.CoopCore;
+      if (!C) throw new Error('no CoopCore');
+      if (!global.CrossOut) throw new Error('no CrossOut');
+      const s = C.newState();
+      if (C.hiddenAxis(s.R) !== 3) throw new Error('初始叠影不是 w');
+      if (C.passable(s.R, s.pos).length !== 0) throw new Error('起点不该有门');
+      if (C.neighbors(s.pos).length !== 6) throw new Error('每格应有六个邻格');
+      const evR = C.apply(s, { a: 'rot', plane: 'xw', dir: 1 });
+      if (evR.indexOf('rot') < 0) throw new Error('翻转没生效');
+      if (C.hiddenPair(s.R).join(',') !== 'x-,x+') throw new Error('XW 翻后叠影应为 不甘/愧疚');
+      const ps = C.passable(s.R, s.pos).map(C.nameOf);
+      if (ps.length !== 4 || ps.indexOf('愧疚') >= 0) throw new Error('可走棱：' + ps.join('/'));
+      if (C.isSeam(s.R, 'w-', 'w+')) throw new Error('对顶格不该相邻');
+      /* 错门：代价 注视 +1；满 5 校准回起点 */
+      const g0 = s.gaze;
+      const evW = C.apply(s, { a: 'door', cell: 'x+' });
+      if (s.gaze !== g0 + 1 || evW.indexOf('gaze') < 0) throw new Error('错门没加注视');
+      if (s.pos !== 'w-') throw new Error('错门不该换格');
+      /* 正路：眠 → 为他好 → 醒 → 两边同时按住 */
+      s.gaze = 4;
+      const evC = C.apply(s, { a: 'door', cell: 'x+' });
+      if (evC.indexOf('calibrate') < 0 || s.calibrations !== 1 || s.gaze !== 0) throw new Error('注视满 5 没校准');
+      if (C.hiddenAxis(s.R) !== 3 || s.pos !== 'w-') throw new Error('校准没回起点');
+      s.tutorial = false; s.moves = 5;
+      C.apply(s, { a: 'rot', plane: 'xw', dir: 1 });
+      C.apply(s, { a: 'door', cell: 'y-' });
+      if (s.pos !== 'y-') throw new Error('第一步没走成');
+      if (!C.isSeam(s.R, 'y-', 'w+')) throw new Error('醒 该能推开了');
+      C.apply(s, { a: 'door', cell: 'w+' });
+      if (s.phase !== 'seam') throw new Error('没到缝上');
+      if (C.apply(s, { a: 'rot', plane: 'yw', dir: 1 }).length) throw new Error('缝上不该还能转');
+      C.apply(s, { a: 'hold', role: 'out', on: true });
+      const h1 = C.apply(s, { a: 'hold', role: 'in', on: true });
+      if (h1.indexOf('holdstart') < 0 || !s.hold.since) throw new Error('两边按住没开始计时');
+      C.apply(s, { a: 'hold', role: 'in', on: false });
+      if (s.phase !== 'seam' || s.gaze !== 1) throw new Error('松手应失败并加注视');
+      C.apply(s, { a: 'hold', role: 'in', on: true });
+      if (!C.completeHold(s) || s.phase !== 'done') throw new Error('合缝没成');
+      /* 投影数值是有限的 */
+      const p = C.shadow(C.identity(), [1, 1, 1, 1], C.VIEW);
+      if (!isFinite(p.x) || !isFinite(p.y)) throw new Error('投影 NaN');
+      const rots = document.querySelectorAll('#screen-cross .xc-rot');
+      if (!document.querySelector('#screen-cross') || !document.querySelector('#xc-svg')) throw new Error('缺屏骨架');
+      if (rots.length !== 6) throw new Error('翻转按钮=' + rots.length);
+      ['xc-hbtn', 'xc-wait', 'xc-hint', 'xc-log', 'xc-end'].forEach((id) => {
+        if (!document.getElementById(id)) throw new Error('缺 #' + id);
+      });
+      log.push('cross=4d ok · 棱4 · 校准 · 合缝');
+    });
     run('Duel', () => {
       if (!global.Duel) throw new Error('no Duel');
       for (let i = 0; i < 24; i++) {
@@ -1180,6 +1232,13 @@
     if (qs.get('name')) State.playerName = qs.get('name');
     if (qs.get('job')) State.job = qs.get('job');
     if (qs.get('selftest') === '1') { selftest(); return; }
+    /* 联动窗口：?cross=1 直接进 4D 校准台（由 Awake 那一头拉起） */
+    if (qs.get('cross') === '1') {
+      setTimeout(() => {
+        if (global.CrossOut) global.CrossOut.open({ direct: true });
+      }, 150);
+      return;
+    }
     /* 自动跑一遍（截图 / 回归用）：?scene=verify&auto=1 */
     if (qs.get('auto')) {
       setTimeout(() => autoRun(scene, document.body), 900);

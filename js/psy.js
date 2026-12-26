@@ -315,6 +315,7 @@
       if (document.hidden) return;
       if (document.body.classList.contains('dlging')) return;
       if (document.body.classList.contains('paper-view')) return;
+      if (global.App && global.App.current === 'cross') return;
       const layer = $('#psy-layer');
       if (!layer) return;
       if (layer.querySelectorAll('.psy-w').length >= 2) return;
@@ -332,6 +333,7 @@
     },
 
     whisper(text, opts) {
+      if (global.App && global.App.current === 'cross') return;
       const layer = $('#psy-layer');
       if (!layer) return;
       const at = ['tl', 'br', 'tr', 'bl'][Math.floor(Math.random() * 4)];

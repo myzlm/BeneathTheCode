@@ -425,6 +425,11 @@
       name: '合 上', desc: '这不是你选出来的结局。是那本册子等你等到的。',
       hint: '在走过不止一遍、落点不止一处之后，翻开柜台底下那本册子。',
     },
+    {
+      id: 'cross', cat: '通', at: '联动 · 第四面',
+      name: '第 四 面', desc: '两边一起，把一块四维的影子翻成了出口。',
+      hint: '接上另一台终端，在「第四面」里把缝推开。',
+    },
   ];
 
   const BY = {};
@@ -661,6 +666,11 @@
         if (sys.gmSeat === 'sit') this.give('gmsit');
         if (sys.gmSeat === 'close') this.give('gmclose');
       }
+
+      /* 联动：第四面（另一边推开了缝，这台终端上留了痕） */
+      try {
+        if (global.localStorage && global.localStorage.getItem('btc_cross_done_v1')) this.give('cross');
+      } catch (e) {}
 
       /* 疯 */
       if (this._t0 && cur === 'final' && Date.now() - this._t0 < 3600 * 1000) this.give('speed');
